@@ -5,12 +5,14 @@
         <field name="name">biblioteca.prestamo.list</field>
         <field name="model">biblioteca.prestamo</field>
         <field name="arch" type="xml">
-            <list>
+            <list decoration-danger="retrasado">
                 <field name="name"/>
                 <field name="libro_id"/>
                 <field name="socio_id"/>
                 <field name="fecha_prestamo"/>
+                <field name="fecha_prevista"/>
                 <field name="estado"/>
+                <field name="retrasado"/>
             </list>
         </field>
     </record>
@@ -20,14 +22,30 @@
         <field name="model">biblioteca.prestamo</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button name="action_prestar" string="Prestar"
+                            type="object"
+                            invisible="estado != 'borrador'"/>
+                    <button name="action_devolver" string="Devolver"
+                            type="object"
+                            invisible="estado != 'prestado'"/>
+                    <field name="estado" widget="statusbar"
+                           statusbar_visible="borrador,prestado,devuelto"/>
+                </header>
                 <sheet>
                     <group>
-                        <field name="name"/>
-                        <field name="libro_id"/>
-                        <field name="socio_id"/>
-                        <field name="fecha_prestamo"/>
-                        <field name="dias"/>
-                        <field name="estado"/>
+                        <group>
+                            <field name="name"/>
+                            <field name="libro_id"/>
+                            <field name="socio_id"/>
+                        </group>
+                        <group>
+                            <field name="fecha_prestamo"/>
+                            <field name="dias"/>
+                            <field name="fecha_prevista"/>
+                            <field name="fecha_devolucion"/>
+                            <field name="retrasado"/>
+                        </group>
                     </group>
                 </sheet>
             </form>
